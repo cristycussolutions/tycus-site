@@ -306,6 +306,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .team-photo{border-radius:12px;overflow:hidden;position:relative}
 .team-photo img{width:100%;aspect-ratio:3/3.4;object-fit:cover}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.people .person:last-child:nth-child(odd){grid-column:1/-1}
 .person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
 .person .top{display:flex;gap:12px;align-items:center}
 .av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font:700 15px var(--ff-d);flex:none}
@@ -1791,7 +1792,7 @@ header.site{background:var(--surface)}
           <ul class="pkg-list"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>RTD or thermocouple built to the old one's length, thread and head</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A matching thermowell if yours is worn</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>A calibration certificate from our ISO/IEC 17025:2017 partner lab</span></li></ul>
           <div class="pkg-g"><svg aria-hidden="true"><use href="#i-shield"/></svg><p><b>Drop-in guarantee.</b> Built to the dimensions you approve. If it doesn't fit your existing port, we remake it at our cost.</p></div>
           <button class="btn btn-amber pkg-go" type="button" data-rfq="Sensor Swap Package" data-rfq-msg="Sensor Swap Package&#10;Current sensor (RTD or thermocouple, length, thread, head): &#10;Process temperature: &#10;(Attach a photo of the old sensor or its tag)" data-track="package_sensor">Swap my sensor<svg><use href="#i-arrow"/></svg></button>
-          <span class="pkg-who">Handled by Cris · temperature</span>
+          <span class="pkg-who">Handled by Levi · temperature</span>
         </div>
       </article>
       <article class="pkg" id="pkg-loop" aria-labelledby="pkg-loop-t">
@@ -2368,17 +2369,16 @@ const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href
 /* ================= data ================= */
 const BRANDS = [['yokogawa', 'Yokogawa', 30], ['rosemount', 'Rosemount', 30], ['endress-hauser', 'Endress+Hauser', 30], ['abb', 'ABB', 30], ['siemens', 'Siemens', 30], ['shneiderelectric', 'Schneider Electric', 30], ['danfoss', 'Danfoss', 30], ['uec', 'United Electric Controls', 36], ['flowt', 'Flowt', 36], ['skyray', 'Skyray Instrument', 42], ['drawell', 'Drawell', 30], ['baite', 'Baite', 36], ['xinquan', 'Xinquan', 42], ['sunoce', 'Sunoce', 42], ['wtsensor', 'WTsensor', 30], ['sdwm', 'SDWM Fluid Technology', 36], ['znc', 'ZNC', 42], ['thinktank', 'Thinktank', 32]];
 const PEOPLE = {
-  levi: { name: 'Levi Obligacion', role: 'Sales & Application Engineer', phone: '+63 968 147 0710', email: 'sales.tycus@gmail.com', handles: ['Custom heaters', 'Meters & instruments', 'Electrical'] },
-  cris: { name: 'Cris Akol', role: 'Sales & Application Engineer', phone: '+63 961 483 8836', email: 'cris.tycussolutions@gmail.com', handles: ['Temperature measurement', 'Calibration', 'Repairs'] },
+  levi: { name: 'Levi Obligacion', role: 'Sales & Application Engineer', phone: '+63 968 147 0710', email: 'sales.tycus@gmail.com', handles: ['Custom heaters', 'Temperature measurement', 'Meters & instruments', 'Electrical', 'Calibration & repairs'] },
   eds: { name: 'Engr. Eds Obligacion', role: 'Sales & Project Engineer', phone: '+63 945 875 0211', email: 'eds.tycussolutions@gmail.com', handles: ['Projects', 'Solar', 'Construction'] },
   sheryl: { name: 'Sheryl Rodriguez', role: 'Sales & Marketing Manager', phone: '+63 917 883 9142', email: 'sheryl.tycussolutions@gmail.com', handles: ['Supplier registration', 'General RFQs', 'Accounts'] }
 };
-const ROUTE = { heater: 'levi', sensor: 'cris', calib: 'cris', repair: 'cris', parts: 'levi', pack: 'sheryl', profile: 'sheryl', rfq: 'sheryl' };
+const ROUTE = { heater: 'levi', sensor: 'levi', calib: 'levi', repair: 'levi', parts: 'levi', pack: 'sheryl', profile: 'sheryl', rfq: 'sheryl' };
 const RFQ_TYPES = [
-  ['Heater Replacement Package', 'levi'], ['Sensor Swap Package', 'cris'], ['Complete Heat Loop Package', 'levi'],
-  ['Custom heater', 'levi'], ['Thermocouple / RTD assembly', 'cris'], ['High-temperature thermocouple', 'cris'], ['Thermowell', 'cris'], ['Temperature transmitter', 'cris'], ['Thermocouple wire', 'cris'],
-  ['Process flow meter', 'levi'], ['Water meter', 'levi'], ['Pressure, flow or level instrument', 'levi'], ['Electrical components', 'levi'], ['Process valve', 'levi'], ['Analytical or lab equipment', 'cris'],
-  ['Calibration / repair service', 'cris'], ['Solar / construction project', 'eds'], ['General inquiry', 'sheryl']];
+  ['Heater Replacement Package', 'levi'], ['Sensor Swap Package', 'levi'], ['Complete Heat Loop Package', 'levi'],
+  ['Custom heater', 'levi'], ['Thermocouple / RTD assembly', 'levi'], ['High-temperature thermocouple', 'levi'], ['Thermowell', 'levi'], ['Temperature transmitter', 'levi'], ['Thermocouple wire', 'levi'],
+  ['Process flow meter', 'levi'], ['Water meter', 'levi'], ['Pressure, flow or level instrument', 'levi'], ['Electrical components', 'levi'], ['Process valve', 'levi'], ['Analytical or lab equipment', 'levi'],
+  ['Calibration / repair service', 'levi'], ['Solar / construction project', 'eds'], ['General inquiry', 'sheryl']];
 const RFQ_ROUTE = Object.fromEntries(RFQ_TYPES);
 const PROVINCES = ['Batangas', 'Laguna', 'Cavite', 'Quezon', 'Rizal', 'Metro Manila', 'Bulacan', 'Pampanga', 'Other Luzon', 'Visayas', 'Mindanao'];
 const ONSITE = ['Batangas', 'Laguna', 'Cavite', 'Quezon', 'Rizal', 'Metro Manila'];
@@ -2938,7 +2938,7 @@ function prtStep1(root, S) {
   });
 }
 function prtStep2(root, S) {
-  const who = S.need === 'Replace it' ? 'levi' : 'cris';
+  const who = 'levi';
   root.innerHTML = `${stepBar(PSTEPS, 1)}
   <div class="card"><h3>${esc(S.need === 'Replace it' ? 'Replacement quote' : S.need === 'Repair it' ? 'Repair quote' : 'Repair or replace: we\'ll advise')}${S.qty > 1 ? ` · ${S.qty} units` : ''}</h3>
     <p class="note">${S.files.length ? `${S.files.length} photo${S.files.length > 1 ? 's' : ''}` : ''}${S.files.length && S.model ? ' · ' : ''}${esc(S.model)}${S.urgent ? ' · <b style="color:var(--bad)">Urgent</b>' : ''}</p></div>
@@ -3304,7 +3304,7 @@ function buildSensor() {
     <fieldset class="bgrp"><legend>Your process</legend>
       <div class="f"><label for="bTemp">Maximum process temperature</label><span class="unit-in"><input class="inp tnum" id="bTemp" inputmode="numeric"><em>°C</em></span></div>
     </fieldset>
-    <div class="b-cta"><button class="btn btn-amber btn-lg" type="button" id="bQuote">Request a quote for this sensor<svg><use href="#i-arrow"/></svg></button><ul class="b-get"><li>Drawing and order code attached to your request</li><li>Thread, flange and lead length confirmed with you</li><li>Quote guaranteed, from ${esc(T.PEOPLE.cris.name)}</li></ul></div>`;
+    <div class="b-cta"><button class="btn btn-amber btn-lg" type="button" id="bQuote">Request a quote for this sensor<svg><use href="#i-arrow"/></svg></button><ul class="b-get"><li>Drawing and order code attached to your request</li><li>Thread, flange and lead length confirmed with you</li><li>Quote guaranteed, from ${esc(T.PEOPLE.levi.name)}</li></ul></div>`;
 
   const set = patch => { Object.assign(S, patch); normalise(S); paint(); };
   bindSeg(ctrl, 'bKind', v => set({ kind: v, type: v === 'rtd' ? 'Pt100' : 'K', mat: v === 'rtd' ? 'ss' : S.mat }));

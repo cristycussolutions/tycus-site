@@ -1099,7 +1099,6 @@ footer.site{background:var(--deep);color:var(--on-deep2);padding-block:52px 28px
         <p style="margin-top:18px;font-size:15.5px">Every request goes to our whole team, so whoever is free picks it up.</p>
         <div class="team">
           <div class="who"><span class="av" aria-hidden="true">LO</span><div><b>Levi Obligacion</b><span>Sales &amp; Application Engineer · <a href="tel:+639681470710" data-track="call">+63 968 147 0710</a></span></div></div>
-          <div class="who"><span class="av" aria-hidden="true">CA</span><div><b>Cris Akol</b><span>Sales &amp; Application Engineer · <a href="tel:+639614838836" data-track="call">+63 961 483 8836</a></span></div></div>
           <div class="who"><span class="av" aria-hidden="true">EO</span><div><b>Engr. Eds Obligacion</b><span>Sales &amp; Project Engineer · <a href="tel:+639458750211" data-track="call">+63 945 875 0211</a></span></div></div>
           <div class="who"><span class="av" aria-hidden="true">SR</span><div><b>Sheryl Rodriguez</b><span>Sales &amp; Marketing Manager · <a href="tel:+639178839142" data-track="call">+63 917 883 9142</a></span></div></div>
         </div>
@@ -1311,13 +1310,13 @@ form.addEventListener('submit', async e => {
   if (first) { err.textContent = first[0] === 'fPhone' ? 'Add a mobile number so we can call or Viber you.' : 'Please fill in the highlighted fields.'; err.hidden = false; g(first[0]).focus(); return; }
   err.hidden = true;
   const ref = refNo(), btn = g('fSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
-  const lines = [`Reference: ${ref}`, `Page: Biomedical & PT (tycussolutions.com/biomedical/)`, `Type: ${d.needLabel}`, 'For: Levi Obligacion, Cris Akol, Engr. Eds Obligacion, Sheryl Rodriguez', '', `Name: ${d.name}`, `Hospital / company: ${d.company}`, `Email: ${d.email}`, `Phone / Viber: ${d.phone || '–'}`, `Reply by: ${d.pref}`, '', `Details:\n${d.msg || '–'}`];
+  const lines = [`Reference: ${ref}`, `Page: Biomedical & PT (tycussolutions.com/biomedical/)`, `Type: ${d.needLabel}`, 'For: Levi Obligacion, Engr. Eds Obligacion, Sheryl Rodriguez', '', `Name: ${d.name}`, `Hospital / company: ${d.company}`, `Email: ${d.email}`, `Phone / Viber: ${d.phone || '–'}`, `Reply by: ${d.pref}`, '', `Details:\n${d.msg || '–'}`];
   const subject = `[${ref}] Biomedical & PT: ${d.needLabel} for the team – ${d.company}`;
   let ok = false;
   try {
     if (SITE && SITE.formspree && !/PASTE/i.test(SITE.formspree)) {
       const fd = new FormData();
-      [['_subject', subject], ['name', d.name], ['company', d.company], ['email', d.email], ['phone', d.phone], ['request', 'Biomedical & PT – ' + d.needLabel], ['for', 'Levi, Cris, Eds and Sheryl'], ['reference', ref], ['message', lines.join('\n')]].forEach(([k, v]) => fd.append(k, v));
+      [['_subject', subject], ['name', d.name], ['company', d.company], ['email', d.email], ['phone', d.phone], ['request', 'Biomedical & PT – ' + d.needLabel], ['for', 'Levi, Eds and Sheryl'], ['reference', ref], ['message', lines.join('\n')]].forEach(([k, v]) => fd.append(k, v));
       const r = await fetch('https://formspree.io/f/' + encodeURIComponent(SITE.formspree), { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       ok = r.ok;
     }
