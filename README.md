@@ -7,13 +7,10 @@ The website for **tycussolutions.com** (TYCUS Enterprises Corporation, operating
 | Page | File | Live address |
 |---|---|---|
 | Industrial heaters & instruments (home) | `index.html` | https://tycussolutions.com/ |
-| Biomedical & PT (dialysis water & machine care, physical therapy equipment) | `biomedical/index.html` | https://tycussolutions.com/biomedical/ |
 
-The switch at the top of both pages links them. Both quote forms send through the same Formspree form (`assets/site-config.js`). Biomedical & PT enquiries have "Biomedical & PT" in the email subject.
+The quote form sends through Formspree (`assets/site-config.js`).
 
-Deep links used by the emails: `/biomedical/?need=assessment#contact` (free RO assessment) and `/biomedical/?need=pt#contact` (PT equipment quote).
-
-Speed rule for the Biomedical & PT page: looping animations must only use `transform`/`opacity` and must pause off screen (the page adds a `paused` class). Check on https://pagespeed.web.dev after every change; aim for 90+ on mobile.
+The Biomedical & PT page was taken down in December 2026. `biomedical/index.html` now only redirects to the home page, so old links and emails that point to `/biomedical/` land on the home page instead of a 404.
 
 ## Folder map
 
@@ -21,7 +18,6 @@ Speed rule for the Biomedical & PT page: looping animations must only use `trans
 |---|---|
 | `index.html`, `404.html` | The website pages |
 | `assets/img/` | Website images (product photos, team photos, icons) |
-| `assets/img/biomed/` | Photos for the Biomedical & PT page |
 | `assets/img/brands/` | Brand logos shown on the website |
 | `assets/img/email/` | Images used inside outreach emails (see below) |
 | `assets/docs/` | PDFs linked from the site and from emails |
@@ -38,11 +34,11 @@ Each email loads its images from this repo, so **never rename, move or delete a 
 Files sit at the top of `assets/img/email/`: `hero-v2.jpg`, `cat-heat.jpg`, `cat-measure.jpg`, `cat-control.jpg`, `brands.png` (plus the older `hero.jpg` and `logo.png`).
 PDF button: `assets/docs/TYCUS-Company-Profile.pdf`
 
-### Dialysis water & machine care (RO & dialysis PMS)
+### Dialysis water & machine care (RO & dialysis PMS) — retired, page taken down Dec 2026
 Images in `assets/img/email/dialysis/`: `hero.jpg`, `card-ro-pm.jpg`, `card-hd.jpg`, `card-supply.jpg`, `mark-drop.png`
 PDF button: `assets/docs/TYCUS-Dialysis-Water-Machine-Care.pdf` (12-page brochure)
 
-### Physical therapy equipment
+### Physical therapy equipment — retired, page taken down Dec 2026
 Images in `assets/img/email/pt/`: `mark-cross.png`
 PDF button: `assets/docs/TYCUS-Physical-Therapy-Equipment.pdf` (1-page flyer)
 
